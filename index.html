@@ -1,31 +1,178 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PalPoint - Profile</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PalPoint - Profile</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="header">PALPOINT</header>
-  <div class="layout">
+
+<header class="header">PALPOINT</header>
+
+<div class="layout">
+
     <nav class="sidebar" aria-label="Main navigation">
-      <a class="active" href="index.html">PROFILE</a>
-      <a href="find-friends.html">FIND FRIENDS</a>
-      <a href="messages.html">MESSAGE BOARD</a>
-      <a href="groups.html">GROUPS</a>
-      <a href="clubs.html">CLUBS</a>
-      <a href="events.html">EVENTS</a>
-      <a href="settings.html">SETTINGS</a>
+        <a class="active" href="index.html">PROFILE</a>
+        <a href="find-friends.html">FIND FRIENDS</a>
+        <a href="messages.html">MESSAGE BOARD</a>
+        <a href="groups.html">GROUPS</a>
+        <a href="clubs.html">CLUBS</a>
+        <a href="events.html">EVENTS</a>
+        <a href="settings.html">SETTINGS</a>
     </nav>
+
     <main class="main">
-      <section class="profile-top">
-        <div class="picture">Profile Picture</div>
-        <a class="edit" href="profile.html">EDIT</a>
-        <p class="description">Profile Description Text</p>
-      </section>
-      <section class="interests">Selected Interests Listed Here</section>
+
+        <!-- Main Profile Information -->
+
+        <section class="profile-top">
+
+            <div class="picture" id="profilePicture">
+                Profile Picture
+            </div>
+
+            <a class="edit" href="profile.html">EDIT</a>
+
+            <h1 id="profileName">Your Name</h1>
+
+            <p id="profileUniversity"></p>
+
+            <p id="profileMajor"></p>
+
+            <p id="profileYear"></p>
+
+            <p class="description" id="profileDescription">
+                Profile Description Text
+            </p>
+
+        </section>
+
+        <!-- Selected Interests -->
+
+        <section class="interests">
+
+            <h2>Interests</h2>
+
+            <div id="profileInterests">
+                No interests selected.
+            </div>
+
+        </section>
+
+        <!-- Additional Profile Pictures -->
+
+        <section class="interests">
+
+            <h2>Photos</h2>
+
+            <div id="profilePhotos" class="photo-grid">
+                No additional photos uploaded.
+            </div>
+
+        </section>
+
     </main>
-  </div>
+
+</div>
+
+<script>
+
+    // Retrieve saved profile information
+
+    const profile = JSON.parse(
+        localStorage.getItem("palpointProfile") || "{}"
+    );
+
+    // Display personal information
+
+    document.getElementById("profileName").textContent =
+        profile.name || "Your Name";
+
+    document.getElementById("profileUniversity").textContent =
+        profile.university || "";
+
+    document.getElementById("profileMajor").textContent =
+        profile.major ? "Major: " + profile.major : "";
+
+    document.getElementById("profileYear").textContent =
+        profile.year ? "Academic Year: " + profile.year : "";
+
+    document.getElementById("profileDescription").textContent =
+        profile.bio || "Profile Description Text";
+
+    // Display main profile picture
+
+    if (profile.photos && profile.photos.length > 0) {
+
+        const picture = document.getElementById("profilePicture");
+
+        picture.replaceChildren();
+
+        const image = document.createElement("img");
+
+        image.src = profile.photos[0];
+
+        image.alt = "Main profile picture";
+
+        picture.appendChild(image);
+
+    }
+
+    // Display selected interests
+
+    if (profile.interests && profile.interests.length > 0) {
+
+        const interests = document.getElementById("profileInterests");
+
+        interests.replaceChildren();
+
+        profile.interests.forEach(interest => {
+
+            const tag = document.createElement("span");
+
+            tag.className = "profile-tag";
+
+            tag.textContent = interest;
+
+            interests.appendChild(tag);
+
+        });
+
+    }
+
+    // Display additional profile pictures
+
+    if (profile.photos && profile.photos.length > 1) {
+
+        const gallery = document.getElementById("profilePhotos");
+
+        gallery.replaceChildren();
+
+        profile.photos.slice(1).forEach((photo, index) => {
+
+            const item = document.createElement("div");
+
+            item.className = "photo-item";
+
+            const image = document.createElement("img");
+
+            image.src = photo;
+
+            image.alt = "Profile picture " + (index + 2);
+
+            item.appendChild(image);
+
+            gallery.appendChild(item);
+
+        });
+
+    }
+
+</script>
+
 </body>
 </html>
+
