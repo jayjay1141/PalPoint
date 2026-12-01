@@ -1,11 +1,546 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PalPoint - Settings</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="header">PALPOINT</header><div class="layout"><nav class="sidebar" aria-label="Main navigation"><a href="index.html">PROFILE</a>
-<a href="find-friends.html">FIND FRIENDS</a>
-<a href="messages.html">MESSAGE BOARD</a>
-<a href="groups.html">GROUPS</a>
-<a href="clubs.html">CLUBS</a>
-<a href="events.html">EVENTS</a>
-<a href="settings.html" class="active">SETTINGS</a></nav><main class="main" style="padding:30px"><h1>Settings</h1><p>This page is coming soon.</p></main></div></body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PalPoint - Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">PALPOINT</header>
+
+<div class="layout">
+
+    <nav class="sidebar" aria-label="Main navigation">
+        <a href="index.html">PROFILE</a>
+        <a href="find-friends.html">FIND FRIENDS</a>
+        <a href="messages.html">MESSAGE BOARD</a>
+        <a href="groups.html">GROUPS</a>
+        <a href="clubs.html">CLUBS</a>
+        <a href="events.html">EVENTS</a>
+        <a href="settings.html" class="active">SETTINGS</a>
+    </nav>
+
+    <main class="main account-main">
+
+        <h1>Settings</h1>
+
+        <p>Manage your account, privacy and notification preferences.</p>
+
+        <!-- Blocked Users -->
+
+        <section class="account-section">
+
+            <h2>Blocked Users</h2>
+
+            <p>Search for students you would like to block or manage users you have previously blocked.</p>
+
+            <label for="userSearch">Search for a User</label>
+
+            <input type="text"
+                   id="userSearch"
+                   class="account-input"
+                   placeholder="Enter a student's name"
+                   oninput="searchUsers()">
+
+            <div id="searchResults"></div>
+
+            <h3>Currently Blocked Users</h3>
+
+            <div id="blockedList"></div>
+
+        </section>
+
+        <!-- Privacy Settings -->
+
+        <section class="account-section">
+
+            <h2>Privacy Settings</h2>
+
+            <p>Choose what information other students can see.</p>
+
+            <label for="visibility">Who can view your profile?</label>
+
+            <select id="visibility" class="account-input">
+
+                <option value="everyone">
+                    All verified students
+                </option>
+
+                <option value="university">
+                    Students at my university
+                </option>
+
+                <option value="friends">
+                    Friends only
+                </option>
+
+            </select>
+
+            <label for="requestPermission">
+                Who can send you friend requests?
+            </label>
+
+            <select id="requestPermission" class="account-input">
+
+                <option value="everyone">
+                    All verified students
+                </option>
+
+                <option value="university">
+                    Students at my university
+                </option>
+
+                <option value="nobody">
+                    Nobody
+                </option>
+
+            </select>
+
+            <label>
+                <input type="checkbox" id="showDistance">
+                Show my approximate distance
+            </label>
+
+            <label>
+                <input type="checkbox" id="showOnline">
+                Show my online status
+            </label>
+
+            <label>
+                <input type="checkbox" id="showInterests">
+                Display my interests on my profile
+            </label>
+
+        </section>
+
+        <!-- Notification Settings -->
+
+        <section class="account-section">
+
+            <h2>Notifications</h2>
+
+            <p>Choose which notifications you would like to receive.</p>
+
+            <label>
+                <input type="checkbox" id="friendNotifications">
+                Friend request notifications
+            </label>
+
+            <label>
+                <input type="checkbox" id="messageNotifications">
+                Message notifications
+            </label>
+
+            <label>
+                <input type="checkbox" id="groupNotifications">
+                Group notifications
+            </label>
+
+            <label>
+                <input type="checkbox" id="clubNotifications">
+                Club notifications
+            </label>
+
+            <label>
+                <input type="checkbox" id="eventNotifications">
+                Upcoming event notifications
+            </label>
+
+        </section>
+
+        <!-- Save and Reset Settings -->
+
+        <button type="button"
+                class="account-button"
+                onclick="saveSettings()">
+            Save Settings
+        </button>
+
+        <button type="button"
+                class="account-secondary"
+                onclick="resetSettings()">
+            Restore Defaults
+        </button>
+
+        <p id="settingsMessage"
+           class="account-message"
+           role="status"></p>
+
+    </main>
+
+</div>
+
+<script>
+
+    // Sample students for the prototype
+
+    const users = [
+        "Maya Patel",
+        "Jordan Reed",
+        "Emma Miller",
+        "Alex Thompson",
+        "Taylor Smith"
+    ];
+
+    // Retrieve previously blocked users
+
+    let blockedUsers = JSON.parse(
+        localStorage.getItem("blockedUsers") || "[]"
+    );
+
+    // Default account settings
+
+    const defaultSettings = {
+
+        visibility: "everyone",
+
+        requestPermission: "everyone",
+
+        showDistance: false,
+
+        showOnline: true,
+
+        showInterests: true,
+
+        friendNotifications: true,
+
+        messageNotifications: true,
+
+        groupNotifications: true,
+
+        clubNotifications: true,
+
+        eventNotifications: true
+
+    };
+
+    // Search for students
+
+    function searchUsers() {
+
+        const search = document.getElementById("userSearch")
+            .value.toLowerCase().trim();
+
+        const results = document.getElementById("searchResults");
+
+        results.replaceChildren();
+
+        if (search === "") {
+
+            return;
+
+        }
+
+        const matches = users.filter(user =>
+
+            user.toLowerCase().includes(search) &&
+
+            !blockedUsers.includes(user)
+
+        );
+
+        if (matches.length === 0) {
+
+            results.textContent = "No matching users found.";
+
+            return;
+
+        }
+
+        matches.forEach(user => {
+
+            const row = document.createElement("div");
+
+            row.className = "blocked-user";
+
+            const name = document.createElement("span");
+
+            name.textContent = user;
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "block-button";
+
+            button.textContent = "Block";
+
+            button.onclick = function() {
+
+                blockUser(user);
+
+            };
+
+            row.append(name, button);
+
+            results.appendChild(row);
+
+        });
+
+    }
+
+    // Block a student
+
+    function blockUser(user) {
+
+        const confirmed = confirm(
+            "Are you sure you want to block " + user + "?"
+        );
+
+        if (!confirmed) {
+
+            return;
+
+        }
+
+        if (!blockedUsers.includes(user)) {
+
+            blockedUsers.push(user);
+
+        }
+
+        saveBlockedUsers();
+
+        displayBlockedUsers();
+
+        document.getElementById("userSearch").value = "";
+
+        searchUsers();
+
+        document.getElementById("settingsMessage").textContent =
+            user + " has been blocked.";
+
+    }
+
+    // Unblock a student
+
+    function unblockUser(user) {
+
+        const confirmed = confirm(
+            "Are you sure you want to unblock " + user + "?"
+        );
+
+        if (!confirmed) {
+
+            return;
+
+        }
+
+        blockedUsers = blockedUsers.filter(
+            name => name !== user
+        );
+
+        saveBlockedUsers();
+
+        displayBlockedUsers();
+
+        searchUsers();
+
+        document.getElementById("settingsMessage").textContent =
+            user + " has been unblocked.";
+
+    }
+
+    // Save blocked users to browser storage
+
+    function saveBlockedUsers() {
+
+        localStorage.setItem(
+            "blockedUsers",
+            JSON.stringify(blockedUsers)
+        );
+
+    }
+
+    // Display currently blocked students
+
+    function displayBlockedUsers() {
+
+        const list = document.getElementById("blockedList");
+
+        list.replaceChildren();
+
+        if (blockedUsers.length === 0) {
+
+            list.textContent = "You have no blocked users.";
+
+            return;
+
+        }
+
+        blockedUsers.forEach(user => {
+
+            const row = document.createElement("div");
+
+            row.className = "blocked-user";
+
+            const name = document.createElement("span");
+
+            name.textContent = user;
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "account-secondary";
+
+            button.textContent = "Unblock";
+
+            button.onclick = function() {
+
+                unblockUser(user);
+
+            };
+
+            row.append(name, button);
+
+            list.appendChild(row);
+
+        });
+
+    }
+
+    // Save account preferences
+
+    function saveSettings() {
+
+        const settings = {
+
+            visibility:
+                document.getElementById("visibility").value,
+
+            requestPermission:
+                document.getElementById("requestPermission").value,
+
+            showDistance:
+                document.getElementById("showDistance").checked,
+
+            showOnline:
+                document.getElementById("showOnline").checked,
+
+            showInterests:
+                document.getElementById("showInterests").checked,
+
+            friendNotifications:
+                document.getElementById("friendNotifications").checked,
+
+            messageNotifications:
+                document.getElementById("messageNotifications").checked,
+
+            groupNotifications:
+                document.getElementById("groupNotifications").checked,
+
+            clubNotifications:
+                document.getElementById("clubNotifications").checked,
+
+            eventNotifications:
+                document.getElementById("eventNotifications").checked
+
+        };
+
+        localStorage.setItem(
+            "palpointSettings",
+            JSON.stringify(settings)
+        );
+
+        document.getElementById("settingsMessage").textContent =
+            "Settings saved successfully.";
+
+    }
+
+    // Apply settings to the page
+
+    function applySettings(settings) {
+
+        document.getElementById("visibility").value =
+            settings.visibility;
+
+        document.getElementById("requestPermission").value =
+            settings.requestPermission;
+
+        document.getElementById("showDistance").checked =
+            settings.showDistance;
+
+        document.getElementById("showOnline").checked =
+            settings.showOnline;
+
+        document.getElementById("showInterests").checked =
+            settings.showInterests;
+
+        document.getElementById("friendNotifications").checked =
+            settings.friendNotifications;
+
+        document.getElementById("messageNotifications").checked =
+            settings.messageNotifications;
+
+        document.getElementById("groupNotifications").checked =
+            settings.groupNotifications;
+
+        document.getElementById("clubNotifications").checked =
+            settings.clubNotifications;
+
+        document.getElementById("eventNotifications").checked =
+            settings.eventNotifications;
+
+    }
+
+    // Load previously saved account preferences
+
+    function loadSettings() {
+
+        const savedSettings = JSON.parse(
+            localStorage.getItem("palpointSettings") || "{}"
+        );
+
+        const settings = {
+
+            ...defaultSettings,
+
+            ...savedSettings
+
+        };
+
+        applySettings(settings);
+
+    }
+
+    // Restore default preferences
+
+    function resetSettings() {
+
+        const confirmed = confirm(
+            "Are you sure you want to restore the default settings?"
+        );
+
+        if (!confirmed) {
+
+            return;
+
+        }
+
+        applySettings(defaultSettings);
+
+        localStorage.setItem(
+            "palpointSettings",
+            JSON.stringify(defaultSettings)
+        );
+
+        document.getElementById("settingsMessage").textContent =
+            "Default settings restored.";
+
+    }
+
+    // Load settings when the page opens
+
+    displayBlockedUsers();
+
+    loadSettings();
+
+</script>
+
+</body>
 </html>
