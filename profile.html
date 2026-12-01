@@ -1,11 +1,820 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PalPoint - Edit Profile</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="header">PALPOINT</header><div class="layout"><nav class="sidebar" aria-label="Main navigation"><a href="index.html">PROFILE</a>
-<a href="find-friends.html">FIND FRIENDS</a>
-<a href="messages.html">MESSAGE BOARD</a>
-<a href="groups.html">GROUPS</a>
-<a href="clubs.html">CLUBS</a>
-<a href="events.html">EVENTS</a>
-<a href="settings.html">SETTINGS</a></nav><main class="main" style="padding:30px"><h1>Edit Profile</h1><p>This page is coming soon.</p></main></div></body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PalPoint - Edit Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">PALPOINT</header>
+
+<div class="layout">
+
+    <nav class="sidebar" aria-label="Main navigation">
+        <a href="index.html" class="active">PROFILE</a>
+        <a href="find-friends.html">FIND FRIENDS</a>
+        <a href="messages.html">MESSAGE BOARD</a>
+        <a href="groups.html">GROUPS</a>
+        <a href="clubs.html">CLUBS</a>
+        <a href="events.html">EVENTS</a>
+        <a href="settings.html">SETTINGS</a>
+    </nav>
+
+    <main class="main account-main">
+
+        <h1>Edit Profile</h1>
+        <p>Customize your profile and select your interests.</p>
+
+        <!-- Profile Pictures -->
+
+        <section class="account-section">
+
+            <h2>Profile Pictures</h2>
+
+            <p>Upload up to five pictures. Your first picture will be your main profile picture.</p>
+
+            <label for="photoUpload">Upload Pictures</label>
+
+            <input type="file"
+                   id="photoUpload"
+                   accept="image/*"
+                   multiple>
+
+            <div id="photoPreview" class="photo-grid"></div>
+
+        </section>
+
+        <!-- Personal Information -->
+
+        <section class="account-section">
+
+            <h2>Personal Information</h2>
+
+            <label for="name">Name</label>
+
+            <input type="text"
+                   id="name"
+                   class="account-input"
+                   placeholder="Enter your name">
+
+            <label for="university">University</label>
+
+            <input type="text"
+                   id="university"
+                   class="account-input"
+                   placeholder="Enter your university">
+
+            <label for="major">Major</label>
+
+            <input type="text"
+                   id="major"
+                   class="account-input"
+                   placeholder="Enter your major">
+
+            <label for="year">Academic Year</label>
+
+            <select id="year" class="account-input">
+                <option value="">Select your year</option>
+                <option>Freshman</option>
+                <option>Sophomore</option>
+                <option>Junior</option>
+                <option>Senior</option>
+                <option>Graduate Student</option>
+            </select>
+
+            <label for="bio">About Me</label>
+
+            <textarea id="bio"
+                      class="account-input"
+                      maxlength="500"
+                      placeholder="Tell other students about yourself"></textarea>
+
+        </section>
+
+        <!-- Interest Selection -->
+
+        <section class="account-section">
+
+            <h2>Interests</h2>
+
+            <p>Select the activities and topics you enjoy. Your interests will help PalPoint recommend potential friends.</p>
+
+            <div id="interestOptions"
+                 class="interest-options"></div>
+
+            <!-- Recommended Interests -->
+
+            <div class="suggested-interests">
+
+                <h3>Suggested Interests</h3>
+
+                <p>Based on your selections, you may also enjoy:</p>
+
+                <div id="suggestions"
+                     class="interest-options"></div>
+
+            </div>
+
+            <!-- Custom Interests -->
+
+            <label for="customInterest">Add Your Own Interest</label>
+
+            <input type="text"
+                   id="customInterest"
+                   class="account-input"
+                   maxlength="50"
+                   placeholder="Enter an interest">
+
+            <button type="button"
+                    class="account-button"
+                    onclick="addCustomInterest()">
+                Add
+            </button>
+
+            <h3>Your Selected Interests</h3>
+
+            <p>Click a selected interest to remove it.</p>
+
+            <div id="selectedInterests"
+                 class="interest-options"></div>
+
+        </section>
+
+        <!-- Save and Cancel -->
+
+        <button type="button"
+                id="saveButton"
+                class="account-button"
+                onclick="saveProfile()">
+            Save Profile
+        </button>
+
+        <a href="index.html" class="account-secondary">
+            Cancel
+        </a>
+
+        <p id="profileMessage"
+           class="account-message"
+           role="status"></p>
+
+    </main>
+
+</div>
+
+<script>
+
+    // Available interests
+
+    const interestList = [
+        "Music",
+        "Gaming",
+        "Fitness",
+        "Movies",
+        "Travel",
+        "Technology",
+        "Sports",
+        "Reading",
+        "Art",
+        "Cooking",
+        "Photography",
+        "Outdoor Activities",
+        "Volunteering",
+        "Study Groups",
+        "Fashion",
+        "Animals"
+    ];
+
+    // Simulated AI recommendations for the prototype
+
+    const relatedInterests = {
+
+        "Music": [
+            "Concerts",
+            "Playing Instruments",
+            "Music Festivals",
+            "Singing"
+        ],
+
+        "Gaming": [
+            "PC Gaming",
+            "Console Gaming",
+            "Esports",
+            "Board Games"
+        ],
+
+        "Fitness": [
+            "Weightlifting",
+            "Running",
+            "Yoga",
+            "Pilates"
+        ],
+
+        "Movies": [
+            "Horror Movies",
+            "Anime",
+            "Science Fiction",
+            "Comedy"
+        ],
+
+        "Travel": [
+            "Road Trips",
+            "Exploring New Places",
+            "Learning Languages",
+            "Hiking"
+        ],
+
+        "Technology": [
+            "Programming",
+            "Cybersecurity",
+            "Artificial Intelligence",
+            "Web Development"
+        ],
+
+        "Sports": [
+            "Basketball",
+            "Soccer",
+            "Volleyball",
+            "Football"
+        ],
+
+        "Reading": [
+            "Fantasy",
+            "Mystery",
+            "Book Clubs",
+            "Creative Writing"
+        ],
+
+        "Art": [
+            "Drawing",
+            "Painting",
+            "Digital Art",
+            "Graphic Design"
+        ],
+
+        "Cooking": [
+            "Baking",
+            "Trying New Restaurants",
+            "Meal Preparation"
+        ],
+
+        "Photography": [
+            "Nature Photography",
+            "Photo Editing",
+            "Portrait Photography"
+        ],
+
+        "Outdoor Activities": [
+            "Hiking",
+            "Camping",
+            "Fishing",
+            "Kayaking"
+        ],
+
+        "Volunteering": [
+            "Community Service",
+            "Animal Shelters",
+            "Fundraising"
+        ],
+
+        "Study Groups": [
+            "Tutoring",
+            "Academic Clubs",
+            "Group Projects"
+        ],
+
+        "Fashion": [
+            "Shopping",
+            "Thrifting",
+            "Fashion Design"
+        ],
+
+        "Animals": [
+            "Pets",
+            "Animal Shelters",
+            "Wildlife"
+        ],
+
+        "PC Gaming": [
+            "Multiplayer Games",
+            "Building Computers",
+            "Strategy Games"
+        ],
+
+        "Anime": [
+            "Manga",
+            "Cosplay",
+            "Japanese Culture"
+        ],
+
+        "Programming": [
+            "Python",
+            "Java",
+            "Software Development"
+        ],
+
+        "Concerts": [
+            "Live Music",
+            "Rock Music",
+            "Electronic Music"
+        ]
+
+    };
+
+    // Retrieve previously saved profile information
+
+    const savedProfile = JSON.parse(
+        localStorage.getItem("palpointProfile") || "{}"
+    );
+
+    let selectedInterests = savedProfile.interests || [];
+
+    let photos = savedProfile.photos || [];
+
+    // Select or remove an interest
+
+    function toggleInterest(interest) {
+
+        if (selectedInterests.includes(interest)) {
+
+            selectedInterests = selectedInterests.filter(
+                item => item !== interest
+            );
+
+        } else {
+
+            selectedInterests.push(interest);
+
+        }
+
+        displayInterests();
+
+    }
+
+    // Create an interest button
+
+    function createInterestButton(interest, container) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "interest-option";
+
+        button.textContent = interest;
+
+        if (selectedInterests.includes(interest)) {
+
+            button.classList.add("selected");
+
+        }
+
+        button.setAttribute(
+            "aria-pressed",
+            selectedInterests.includes(interest)
+        );
+
+        button.onclick = function() {
+
+            toggleInterest(interest);
+
+        };
+
+        container.appendChild(button);
+
+    }
+
+    // Display available, suggested and selected interests
+
+    function displayInterests() {
+
+        const options = document.getElementById("interestOptions");
+
+        const suggestions = document.getElementById("suggestions");
+
+        const selected = document.getElementById("selectedInterests");
+
+        options.replaceChildren();
+
+        suggestions.replaceChildren();
+
+        selected.replaceChildren();
+
+        interestList.forEach(interest => {
+
+            createInterestButton(interest, options);
+
+        });
+
+        let recommended = [];
+
+        selectedInterests.forEach(interest => {
+
+            if (relatedInterests[interest]) {
+
+                recommended.push(
+                    ...relatedInterests[interest]
+                );
+
+            }
+
+        });
+
+        // Remove duplicate recommendations
+
+        recommended = [...new Set(recommended)];
+
+        // Do not recommend interests already selected
+
+        recommended = recommended.filter(
+            interest => !selectedInterests.some(
+                item => item.toLowerCase() === interest.toLowerCase()
+            )
+        );
+
+        recommended.forEach(interest => {
+
+            createInterestButton(interest, suggestions);
+
+        });
+
+        if (recommended.length === 0) {
+
+            suggestions.textContent =
+                "Select interests to receive suggestions.";
+
+        }
+
+        selectedInterests.forEach(interest => {
+
+            createInterestButton(interest, selected);
+
+        });
+
+        if (selectedInterests.length === 0) {
+
+            selected.textContent = "No interests selected.";
+
+        }
+
+    }
+
+    // Add a custom interest
+
+    function addCustomInterest() {
+
+        const input = document.getElementById("customInterest");
+
+        let interest = input.value.trim();
+
+        if (interest === "") {
+
+            return;
+
+        }
+
+        const existingInterest = interestList.find(
+            item => item.toLowerCase() === interest.toLowerCase()
+        );
+
+        if (existingInterest) {
+
+            interest = existingInterest;
+
+        }
+
+        const exists = selectedInterests.some(
+            item => item.toLowerCase() === interest.toLowerCase()
+        );
+
+        if (!exists) {
+
+            selectedInterests.push(interest);
+
+            input.value = "";
+
+            displayInterests();
+
+        } else {
+
+            alert("This interest has already been selected.");
+
+        }
+
+    }
+
+    // Allow Enter to add a custom interest
+
+    document.getElementById("customInterest")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                addCustomInterest();
+
+            }
+
+        });
+
+    // Resize pictures to reduce browser storage usage
+
+    function resizePhoto(file) {
+
+        return new Promise((resolve, reject) => {
+
+            const reader = new FileReader();
+
+            reader.onerror = reject;
+
+            reader.onload = function(event) {
+
+                const image = new Image();
+
+                image.onerror = reject;
+
+                image.onload = function() {
+
+                    try {
+
+                        const canvas = document.createElement("canvas");
+
+                        const scale = Math.min(
+                            1,
+                            600 / Math.max(image.width, image.height)
+                        );
+
+                        canvas.width = Math.max(
+                            1, Math.round(image.width * scale)
+                        );
+
+                        canvas.height = Math.max(
+                            1, Math.round(image.height * scale)
+                        );
+
+                        const context = canvas.getContext("2d");
+
+                        context.fillStyle = "white";
+
+                        context.fillRect(
+                            0, 0, canvas.width, canvas.height
+                        );
+
+                        context.drawImage(
+                            image,
+                            0,
+                            0,
+                            canvas.width,
+                            canvas.height
+                        );
+
+                        resolve(
+                            canvas.toDataURL("image/jpeg", 0.75)
+                        );
+
+                    } catch (error) {
+
+                        reject(error);
+
+                    }
+
+                };
+
+                image.src = event.target.result;
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+    }
+
+    // Upload profile pictures
+
+    document.getElementById("photoUpload")
+        .addEventListener("change", async function(event) {
+
+            const files = Array.from(event.target.files);
+
+            const saveButton = document.getElementById("saveButton");
+
+            event.target.disabled = true;
+
+            saveButton.disabled = true;
+
+            try {
+
+                for (const file of files) {
+
+                    if (photos.length >= 5) {
+
+                        alert("You can upload a maximum of five pictures.");
+
+                        break;
+
+                    }
+
+                    if (!file.type.startsWith("image/")) {
+
+                        continue;
+
+                    }
+
+                    try {
+
+                        const photo = await resizePhoto(file);
+
+                        photos.push(photo);
+
+                    } catch (error) {
+
+                        alert("Unable to upload this picture.");
+
+                    }
+
+                }
+
+                displayPhotos();
+
+            } finally {
+
+                event.target.value = "";
+
+                event.target.disabled = false;
+
+                saveButton.disabled = false;
+
+            }
+
+        });
+
+    // Display uploaded pictures
+
+    function displayPhotos() {
+
+        const preview = document.getElementById("photoPreview");
+
+        preview.replaceChildren();
+
+        if (photos.length === 0) {
+
+            preview.textContent = "No pictures uploaded.";
+
+        }
+
+        photos.forEach((photo, index) => {
+
+            const item = document.createElement("div");
+
+            item.className = "photo-item";
+
+            const image = document.createElement("img");
+
+            image.src = photo;
+
+            image.alt = "Profile picture " + (index + 1);
+
+            const caption = document.createElement("p");
+
+            caption.textContent = index === 0
+                ? "Main Profile Picture"
+                : "Picture " + (index + 1);
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+
+            removeButton.className = "account-secondary";
+
+            removeButton.textContent = "Remove";
+
+            removeButton.onclick = function() {
+
+                photos.splice(index, 1);
+
+                displayPhotos();
+
+            };
+
+            item.append(image, caption);
+
+            // Allow the user to change their main profile picture
+
+            if (index !== 0) {
+
+                const mainButton = document.createElement("button");
+
+                mainButton.type = "button";
+
+                mainButton.className = "account-secondary";
+
+                mainButton.textContent = "Set as Main";
+
+                mainButton.onclick = function() {
+
+                    const selectedPhoto = photos.splice(index, 1)[0];
+
+                    photos.unshift(selectedPhoto);
+
+                    displayPhotos();
+
+                };
+
+                item.appendChild(mainButton);
+
+            }
+
+            item.appendChild(removeButton);
+
+            preview.appendChild(item);
+
+        });
+
+    }
+
+    // Save profile information
+
+    function saveProfile() {
+
+        const profile = {
+
+            name: document.getElementById("name").value.trim(),
+
+            university: document.getElementById("university").value.trim(),
+
+            major: document.getElementById("major").value.trim(),
+
+            year: document.getElementById("year").value,
+
+            bio: document.getElementById("bio").value.trim(),
+
+            interests: selectedInterests,
+
+            photos: photos
+
+        };
+
+        if (profile.name === "") {
+
+            alert("Please enter your name.");
+
+            document.getElementById("name").focus();
+
+            return;
+
+        }
+
+        try {
+
+            localStorage.setItem(
+                "palpointProfile",
+                JSON.stringify(profile)
+            );
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+
+            document.getElementById("profileMessage").textContent =
+                "Unable to save your profile. Try removing some pictures.";
+
+        }
+
+    }
+
+    // Load previously saved profile information
+
+    function loadProfile() {
+
+        document.getElementById("name").value =
+            savedProfile.name || "";
+
+        document.getElementById("university").value =
+            savedProfile.university || "Kutztown University";
+
+        document.getElementById("major").value =
+            savedProfile.major || "";
+
+        document.getElementById("year").value =
+            savedProfile.year || "";
+
+        document.getElementById("bio").value =
+            savedProfile.bio || "";
+
+        displayPhotos();
+
+        displayInterests();
+
+    }
+
+    loadProfile();
+
+</script>
+
+</body>
 </html>
