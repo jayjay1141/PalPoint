@@ -112,4 +112,293 @@
         display: block;
         margin-bottom: 15px;
     }
+    
+/* Profile and Settings Pages */
+
+.account-main {
+    padding: 30px;
+}
+
+.account-section {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: white;
+}
+
+.account-section h2 {
+    margin-top: 0;
+}
+
+.account-section label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+
+.account-input {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    border: 1px solid #999;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+textarea.account-input {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.account-main input[type="file"] {
+    font-size: 16px;
+    max-width: 100%;
+}
+
+.account-main input[type="checkbox"] {
+    margin-right: 8px;
+    accent-color: #139bce;
+}
+
+/* Buttons */
+
+.account-button {
+    background: #139bce;
+    color: white;
+    border: 1px solid #777;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+.account-button:hover {
+    background: #087ca9;
+}
+
+.account-secondary {
+    display: inline-block;
+    background: white;
+    color: #222;
+    border: 1px solid #999;
+    padding: 10px 15px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+.account-secondary:hover {
+    background: #f4f4f4;
+}
+
+.account-main button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Profile Pictures */
+
+.photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.photo-item {
+    width: 150px;
+}
+
+.photo-item img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid #999;
+}
+
+.photo-item p {
+    font-size: 14px;
+    text-align: center;
+    margin: 8px 0;
+}
+
+.photo-item button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.profile-top .picture {
+    overflow: hidden;
+}
+
+.profile-top .picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Interest Selection */
+
+.interest-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.interest-option {
+    background: white;
+    color: #222;
+    border: 1px solid #999;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.interest-option:hover {
+    border-color: #139bce;
+    background: #e5f5fc;
+}
+
+.interest-option.selected {
+    background: #139bce;
+    color: white;
+    border-color: #087ca9;
+}
+
+.interest-option.selected:hover {
+    background: #087ca9;
+}
+
+/* Suggested Interests */
+
+.suggested-interests {
+    background: #f4f4f4;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+}
+
+.suggested-interests h3 {
+    margin-top: 0;
+}
+
+.profile-tag {
+    display: inline-block;
+    background: #e5f5fc;
+    border: 1px solid #139bce;
+    padding: 8px 12px;
+    margin: 5px;
+    font-size: 16px;
+}
+
+/* Blocked Users */
+
+.blocked-user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.block-button {
+    background: #a83232;
+    color: white;
+    border: 1px solid #777;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.block-button:hover {
+    background: #852727;
+}
+
+#searchResults {
+    margin-top: 15px;
+}
+
+#blockedList {
+    margin-top: 15px;
+}
+
+/* Confirmation Messages */
+
+.account-message {
+    color: #287c40;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+/* Accessibility */
+
+.account-main button,
+.account-main input,
+.account-main select,
+.account-main textarea {
+    font-family: Arial, sans-serif;
+}
+
+.account-main button:focus-visible,
+.account-main a:focus-visible,
+.account-main input:focus-visible,
+.account-main select:focus-visible,
+.account-main textarea:focus-visible {
+    outline: 2px solid #087ca9;
+    outline-offset: 2px;
+}
+
+/* Mobile Layout */
+
+@media(max-width:650px) {
+
+    .account-main {
+        padding: 15px;
+    }
+
+    .account-section {
+        padding: 15px;
+    }
+
+    .account-input {
+        max-width: 100%;
+    }
+
+    .account-button,
+    .account-secondary {
+        margin-top: 5px;
+    }
+
+    .photo-grid {
+        gap: 10px;
+    }
+
+    .photo-item {
+        width: 130px;
+    }
+
+    .photo-item img {
+        width: 130px;
+        height: 130px;
+    }
+
+    .interest-option {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .blocked-user {
+        gap: 10px;
+    }
+}
+
 }
